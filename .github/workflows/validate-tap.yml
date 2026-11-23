@@ -2,8 +2,17 @@ name: Validate tap
 
 on:
   pull_request:
+  schedule:
+    # Weekly, to catch problems between releases: removed release assets, stricter
+    # Homebrew audits, or revoked notarization.
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
 
 permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint:
@@ -18,13 +27,15 @@ jobs:
           persist-credentials: false
       - name: ShellCheck
         run: shellcheck scripts/*.sh
+      - name: actionlint
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
 
   validate:
     name: Validate casks (${{ matrix.runner }})
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15, macos-15-intel]
+        runner: [macos-15, macos-15-intel, ubuntu-latest]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     permissions:
@@ -34,6 +45,11 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - name: Add Homebrew to PATH
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "${GITHUB_PATH}"
+      - name: Update Homebrew
+        run: brew update
       - name: Validate casks
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}

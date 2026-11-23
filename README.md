@@ -1,6 +1,6 @@
 # XBOX Homebrew tap
 
-The official Homebrew tap for the [XBOX CLI](https://github.com/xbox/cli), for macOS and Linux.
+The [XBOX CLI](https://github.com/xbox/cli)'s Homebrew tap, for macOS and Linux.
 
 ## Install
 
@@ -8,7 +8,7 @@ The official Homebrew tap for the [XBOX CLI](https://github.com/xbox/cli), for m
 brew install xbox/tap/cli
 ```
 
-This adds the tap, downloads the signed XBOX CLI release for your platform from
+This adds the tap, downloads the XBOX CLI release for your platform from
 [`xbox/cli` releases](https://github.com/xbox/cli/releases), checks its SHA-256 hash, and
 puts `xbox` on your `PATH`. Then run:
 
@@ -26,11 +26,13 @@ brew upgrade xbox/tap/cli
 
 ```sh
 brew uninstall xbox/tap/cli
+brew untrust --cask xbox/tap/cli
 brew untap xbox/tap
 ```
 
 Uninstalling leaves your sign-in and settings in place, because other install methods share
-them.
+them. To remove them too, run `xbox auth logout` before you uninstall, then delete
+`~/Library/Application Support/XboxDevCLI` on macOS or `~/.local/share/XboxDevCLI` on Linux.
 
 ## What this tap ships
 
@@ -40,7 +42,8 @@ them.
 
 Supported platforms are macOS on Apple silicon and Intel, and Linux x64.
 
-Each XBOX CLI release updates the cask automatically. Only the latest release is available.
+Each XBOX CLI release opens a pull request that updates the cask. Only the latest release is
+available.
 
 ## Report an issue
 

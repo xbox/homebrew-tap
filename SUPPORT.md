@@ -5,9 +5,12 @@ Microsoft Customer Service & Support. Only the latest release is supported.
 
 ## Report a bug or request a feature
 
-Report problems with the CLI, including installing it with Homebrew, in
-[`xbox/cli` issues](https://github.com/xbox/cli/issues). Search the existing issues first.
-Issues are public, so leave out anything you wouldn't share publicly.
+Check the [known issues](https://github.com/xbox/cli/blob/main/docs/known-issues.md) and
+search the [existing issues](https://github.com/xbox/cli/issues) first, then open a new
+issue in `xbox/cli` with the **Bug report** or **Feature request** form. This includes
+problems installing the CLI with Homebrew. `xbox feedback` opens a bug report with your
+environment details already filled in. Issues are public, so leave out anything you
+wouldn't share publicly.
 
 ## Other help for XBOX developers
 
