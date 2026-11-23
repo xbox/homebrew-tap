@@ -1,0 +1,41 @@
+# Contributing to the XBOX Homebrew tap
+
+This repository only holds the Homebrew cask for the [XBOX CLI](https://github.com/xbox/cli).
+Each XBOX CLI release updates the cask automatically, so there's nothing to change here by
+hand.
+
+This project has adopted the
+[Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). See
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Issues
+
+Report problems with the CLI or the cask in
+[`xbox/cli` issues](https://github.com/xbox/cli/issues), not in this repository.
+
+## Pull requests
+
+The project doesn't accept community pull requests yet. If you open one, a maintainer closes
+it and asks you to open an issue in `xbox/cli` instead.
+
+## For maintainers
+
+Every change to `main` goes through a pull request that another maintainer approves. The
+**Validate tap** workflow checks each pull request on Apple silicon and Intel Macs. For each
+cask, it:
+
+1. Runs `brew style`, `brew readall`, and `brew audit --strict --online`.
+2. Downloads every platform's archive and checks its SHA-256 hash.
+3. Installs the cask, checks that `xbox --version` matches the cask version and that the
+   binary is notarized, and then uninstalls it.
+
+To run the same checks on a Mac, run:
+
+```sh
+bash scripts/validate-tap.sh
+```
+
+The script uses your Homebrew installation, but it doesn't touch an `xbox/tap` you've
+already tapped. It copies this checkout into a temporary `xbox-validation/tap` tap, and
+removes that tap and anything it installed when it finishes. It stops without changes if a
+cask with the same name is already installed.

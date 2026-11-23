@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report an XBOX CLI issue
+    url: https://github.com/xbox/cli/issues
+    about: Report problems with the XBOX CLI or installing it with Homebrew in the xbox/cli repository.
+  - name: Security vulnerability
+    url: https://msrc.microsoft.com/create-report
+    about: Please report security issues privately to the Microsoft Security Response Center. Do NOT open a public GitHub issue. See SECURITY.md for the full policy.
