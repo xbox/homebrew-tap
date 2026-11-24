@@ -29,6 +29,8 @@ command -v brew >/dev/null || {
 }
 
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_INSTALL_CLEANUP=1
+# Every platform's archive shares one cache link name, so parallel downloads can collide.
+export HOMEBREW_DOWNLOAD_CONCURRENCY=1
 export XBOX_TELEMETRY_OPTOUT=1
 
 tap="xbox-validation/tap"
@@ -149,7 +151,7 @@ do
     if [[ "${host_os}" == Darwin ]]
     then
       codesign --verify --check-notarization --verbose=2 \
-        -R="=notarized and anchor apple generic and certificate leaf[subject.OU] = \"${signing_team_id}\"" \
+        -R "=notarized and anchor apple generic and certificate leaf[subject.OU] = \"${signing_team_id}\"" \
         "$(realpath "${link}")"
     fi
   done <<<"${binaries}"
