@@ -40,7 +40,8 @@ them. To remove them too, run `xbox auth logout` before you uninstall, then dele
 |---|---|---|
 | `cli` | `xbox` | [`xbox/cli` releases](https://github.com/xbox/cli/releases) |
 
-Supported platforms are macOS on Apple silicon and Intel, and Linux x64.
+Supported platforms are macOS on Apple silicon and Intel, and Linux x64. On Linux, the CLI
+needs the ICU library (the `libicu` package on most distributions).
 
 Each XBOX CLI release opens a pull request that updates the cask. Only the latest release is
 available.
