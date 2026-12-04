@@ -25,6 +25,8 @@ Every change to `main` goes through a pull request that another maintainer appro
 Linux, and runs again every week and on demand. For each cask, it:
 
 1. Runs `brew style`, `brew readall`, and `brew audit --strict --online` for every platform.
+   On pull requests that don't change a cask, the audit doesn't fail just because a newer
+   `xbox/cli` release is out, so other changes aren't blocked until the cask is updated.
 2. Downloads every platform's archive, checks its SHA-256 hash, and checks that every
    download comes from `xbox/cli` releases.
 3. Installs the cask, checks that `xbox --version` matches the cask version, and then

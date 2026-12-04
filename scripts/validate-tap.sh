@@ -50,6 +50,15 @@ do
   fi
 done
 
+audit_args=(--cask --strict --online --os=all --arch=all)
+# CI sets this for pull requests that don't change a cask, so that a new xbox/cli release
+# doesn't fail them before the cask is updated.
+if [[ "${SKIP_LIVECHECK_VERSION_AUDIT:-}" == 1 ]]
+then
+  echo "Skipping the check that each cask is the latest release."
+  audit_args+=(--except=livecheck_version)
+fi
+
 installed=()
 trusted=false
 cleanup()
@@ -103,7 +112,7 @@ do
   echo "::group::${ref}"
 
   echo "Auditing ${ref} on every platform..."
-  brew audit --cask --strict --online --os=all --arch=all "${ref}"
+  brew audit "${audit_args[@]}" "${ref}"
 
   echo "Downloading every platform's archive and checking its hash..."
   brew fetch --cask --force --os=all --arch=all "${ref}"
