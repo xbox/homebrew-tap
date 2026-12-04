@@ -57,6 +57,9 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          # Homebrew no longer builds Intel macOS bottles, so brew style would build shellcheck
+          # from source. Style results don't depend on the platform; the other runners check it.
+          SKIP_STYLE: ${{ runner.os == 'macOS' && runner.arch == 'X64' && '1' || '' }}
         run: |
           # When a new xbox/cli release is out, the cask is behind until it's updated. On pull
           # requests that don't change Casks/, skip only that version check; pull requests that

@@ -3,6 +3,7 @@
 # install each cask, check its version (and on macOS, its notarization and signer), and
 # uninstall it. Uses a temporary xbox-validation/tap so an existing xbox/tap is never touched.
 # Set SKIP_LIVECHECK_VERSION_AUDIT=1 to skip only the check that each cask is the latest release.
+# Set SKIP_STYLE=1 to skip brew style.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -101,8 +102,13 @@ then
 fi
 brew --version
 
-echo "Checking style..."
-brew style "${tap}"
+if [[ "${SKIP_STYLE:-}" == 1 ]]
+then
+  echo "Skipping brew style."
+else
+  echo "Checking style..."
+  brew style "${tap}"
+fi
 echo "Checking syntax on every platform..."
 brew readall --os=all --arch=all "${tap}"
 
