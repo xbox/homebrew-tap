@@ -52,7 +52,8 @@ done
 
 installed=()
 trusted=false
-cleanup() {
+cleanup()
+{
   local status=$?
   trap - EXIT
   for ref in "${installed[@]+"${installed[@]}"}"
