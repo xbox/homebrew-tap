@@ -2,6 +2,8 @@
 # Validate every cask in this tap: style, syntax, audit, checksums, and download URLs, then
 # install each cask, check its version (and on macOS, its notarization and signer), and
 # uninstall it. Uses a temporary xbox-validation/tap so an existing xbox/tap is never touched.
+# Set SKIP_LIVECHECK_VERSION_AUDIT=1 to skip only the check that each cask is the latest release.
+# Set SKIP_STYLE=1 to skip brew style.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -50,9 +52,19 @@ do
   fi
 done
 
+audit_args=(--cask --strict --online --os=all --arch=all)
+# CI sets this on pull requests that don't change a cask, so that a new xbox/cli release doesn't
+# fail them before the cask is updated.
+if [[ "${SKIP_LIVECHECK_VERSION_AUDIT:-}" == 1 ]]
+then
+  echo "Skipping the check that each cask is the latest release."
+  audit_args+=(--except=livecheck_version)
+fi
+
 installed=()
 trusted=false
-cleanup() {
+cleanup()
+{
   local status=$?
   trap - EXIT
   for ref in "${installed[@]+"${installed[@]}"}"
@@ -90,8 +102,13 @@ then
 fi
 brew --version
 
-echo "Checking style..."
-brew style "${tap}"
+if [[ "${SKIP_STYLE:-}" == 1 ]]
+then
+  echo "Skipping brew style."
+else
+  echo "Checking style..."
+  brew style "${tap}"
+fi
 echo "Checking syntax on every platform..."
 brew readall --os=all --arch=all "${tap}"
 
@@ -102,7 +119,7 @@ do
   echo "::group::${ref}"
 
   echo "Auditing ${ref} on every platform..."
-  brew audit --cask --strict --online --os=all --arch=all "${ref}"
+  brew audit "${audit_args[@]}" "${ref}"
 
   echo "Downloading every platform's archive and checking its hash..."
   brew fetch --cask --force --os=all --arch=all "${ref}"
