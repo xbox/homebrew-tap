@@ -2,6 +2,7 @@
 # Validate every cask in this tap: style, syntax, audit, checksums, and download URLs, then
 # install each cask, check its version (and on macOS, its notarization and signer), and
 # uninstall it. Uses a temporary xbox-validation/tap so an existing xbox/tap is never touched.
+# Set SKIP_LIVECHECK_VERSION_AUDIT=1 to skip only the check that each cask is the latest release.
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -51,8 +52,8 @@ do
 done
 
 audit_args=(--cask --strict --online --os=all --arch=all)
-# CI sets this for pull requests that don't change a cask, so that a new xbox/cli release
-# doesn't fail them before the cask is updated.
+# CI sets this on pull requests that don't change a cask, so that a new xbox/cli release doesn't
+# fail them before the cask is updated.
 if [[ "${SKIP_LIVECHECK_VERSION_AUDIT:-}" == 1 ]]
 then
   echo "Skipping the check that each cask is the latest release."

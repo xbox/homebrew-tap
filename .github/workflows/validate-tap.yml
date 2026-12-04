@@ -58,8 +58,9 @@ jobs:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          # A new xbox/cli release makes the cask out of date until it's updated. Don't fail pull
-          # requests that leave the casks alone; cask changes and scheduled runs still check it.
+          # When a new xbox/cli release is out, the cask is behind until it's updated. On pull
+          # requests that don't change Casks/, skip only that version check; pull requests that
+          # change a cask, and the weekly and manual runs, still run it.
           if [[ -n "${BASE_SHA}" ]] && git diff --quiet "${BASE_SHA}" HEAD -- Casks
           then
             export SKIP_LIVECHECK_VERSION_AUDIT=1
