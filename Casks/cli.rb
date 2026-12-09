@@ -2,10 +2,10 @@ cask "cli" do
   arch arm: "arm64", intel: "x64"
   os macos: "osx", linux: "linux"
 
-  version "0.7.1"
-  sha256 arm:          "343b97f5cb40782fad7c09e96d549471d439899e8bd0c8a2fe6a386a7deef648",
-         intel:        "10b5270578e7990dad152f7484fff5437f2d8d9d2c19a7054844ca4784e6c43a",
-         x86_64_linux: "bcf570d33020ad6aca4846fbe35b2967171869f999f18457aba48d6857b7d10d"
+  version "0.8.1"
+  sha256 arm:          "4dd01579e6979b36691baf619f2373da279af40f42dc63324552a396998e8438",
+         intel:        "ad0e6ea80f62e05aab9ae0b6008abbce86b5f4cc049716e42caed3b4939956dd",
+         x86_64_linux: "4a525e4cc7c62ec5668044986629284986563e3f1cd8d9067d12eba84d70858a"
 
   on_linux do
     depends_on arch: :x86_64
